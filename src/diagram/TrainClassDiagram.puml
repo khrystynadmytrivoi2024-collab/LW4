@@ -1,0 +1,103 @@
+@startuml
+
+' Базовий клас Wagon
+abstract class Wagon {
+    - passengers: int
+    - baggageWeight: double
+    - comfortLevel: ComfortLevel
+    + getPassengers(): int
+    + setPassengers(int)
+    + getBaggageWeight(): double
+    + setBaggageWeight(double)
+    + getComfortLevel(): ComfortLevel
+    + setComfortLevel(ComfortLevel)
+}
+
+' Пасажирський вагон
+class PassengerWagon {
+    - type: WagonType
+    + PassengerWagon(type: WagonType, passengers: int, baggageWeight: double, comfortLevel: ComfortLevel)
+    + getWagonType(): WagonType
+    + setWagonType(WagonType)
+    + toString(): String
+}
+
+' Базовий клас потяга
+class Train {
+    - trainName: String
+    - wagons: List<Wagon>
+    + Train(trainName: String)
+    + addWagon(Wagon)
+    + removeWagon(int)
+    + getWagons(): List<Wagon>
+    + totalPassengers(): int
+    + totalBaggage(): double
+    + averagePassengers(): double
+    + sortByComfort()
+    + findByPassengerRange(min:int, max:int): List<Wagon>
+    + searchByComfort(level: ComfortLevel): List<Wagon>
+    + searchByMinBaggage(minWeight: double): List<Wagon>
+    + getMostLoaded(): Wagon
+    + getMostComfortable(): Wagon
+    + toString(): String
+}
+
+' Похідні класи потягів
+class PassengerTrain {
+    + PassengerTrain(trainName: String)
+    + addWagon(Wagon)
+}
+
+class FreightTrain {
+    - totalCargo: double
+    + FreightTrain(trainName: String)
+    + addWagon(Wagon)
+    + getTotalCargo(): double
+}
+
+class HighSpeedTrain {
+    + HighSpeedTrain(trainName: String)
+    + addWagon(Wagon)
+}
+
+' Клас для роботи з файлами
+class FileManager {
+    + saveTrainToFile(train: Train, filename: String)
+    + loadTrainFromFile(filename: String, trainName: String): Train
+}
+
+' Enum-и
+enum ComfortLevel {
+    LOW
+    MEDIUM
+    HIGH
+    LUXURY
+}
+
+enum WagonType {
+    KUPE
+    PLATSKART
+    LUX
+    BUSINESS
+}
+
+' Головний клас Main
+class Main {
+    + main(args: String[])
+}
+
+' Відносини
+Wagon <|-- PassengerWagon
+Train <|-- PassengerTrain
+Train <|-- FreightTrain
+PassengerTrain <|-- HighSpeedTrain
+
+Train "1" o-- "*" Wagon
+Main ..> Train
+Main ..> PassengerWagon
+Main ..> FileManager
+PassengerWagon ..> WagonType
+Wagon ..> ComfortLevel
+Train ..> ComfortLevel
+
+@enduml

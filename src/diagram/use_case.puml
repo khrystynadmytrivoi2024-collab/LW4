@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+actor User
+rectangle "Train Management System" {
+  User --> (Create Train)
+  User --> (Add Wagon)
+  User --> (Remove Wagon)
+  User --> (Edit Wagon)
+  User --> (Show Wagons)
+  User --> (Calculate Statistics)
+  User --> (Sort by Comfort)
+  User --> (Search by Passenger Range)
+  User --> (Search by Comfort)
+  User --> (Search by Min Baggage)
+  User --> (Save to File)
+  User --> (Load from File)
+}
+@enduml
